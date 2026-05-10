@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Nayrakuen Shop – State Diagram</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .diagram {
+      border: 1px solid #ccc;
+      padding: 16px;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+      overflow-x: auto;
+    }
+  </style>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true
+    });
+  </script>
+</head>
+
+<body>
+
+<h1>Nayrakuen Shop – State Diagram</h1>
+
+<div class="diagram">
+<div class="mermaid">
+stateDiagram-v2
+
+%% =========================
+%% CUSTOMER (LEFT)
+%% =========================
+[*] --> Customer_Guest
+Customer_Guest --> Customer_ViewHomePage : openHome
+Customer_ViewHomePage --> Customer_ViewFAQ : viewFAQ
+Customer_ViewHomePage --> Customer_SeeProduct : seeProducts
+
+Customer_Guest --> Customer_Register : registration
+Customer_Register --> Customer_Login : login
+Customer_Guest --> Customer_LoginFailed : invalidLogin
+Customer_LoginFailed --> Customer_Guest : retry
+
+Customer_Login --> Customer_SeeProduct
+Customer_SeeProduct --> Customer_AddToCart : addToCart
+Customer_AddToCart --> Customer_PreOrder : makePreOrder
+Customer_PreOrder --> Customer_Checkout : checkout
+
+Customer_Checkout --> Customer_PaymentOption : choosePayment
+Customer_PaymentOption --> Customer_OrderCompleted : paymentSuccess
+
+Customer_OrderCompleted --> Customer_ViewInvoice : viewInvoice
+Customer_ViewInvoice --> Customer_ViewOrderStatus : viewOrderStatus
+Customer_ViewOrderStatus --> [*]
+
+%% =========================
+%% ADMIN (RIGHT)
+%% =========================
+[*] --> Admin_Login
+Admin_Login --> Admin_Dashboard : validLogin
+
+%% Customer Management
+Admin_Dashboard --> Admin_ViewCustomerList : viewCustomerList
+Admin_ViewCustomerList --> Admin_SearchCustomer : searchCustomer
+Admin_SearchCustomer --> Admin_ViewCustomerList
+Admin_ViewCustomerList --> Admin_EditCustomer : editCustomer
+Admin_EditCustomer --> Admin_ViewCustomerList
+Admin_ViewCustomerList --> Admin_DeleteCustomer : deleteCustomer
+Admin_DeleteCustomer --> Admin_ViewCustomerList
+
+%% Product Management
+Admin_Dashboard --> Admin_ViewProductList : viewProductList
+Admin_ViewProductList --> Admin_AddProduct : addProduct
+Admin_AddProduct --> Admin_ProductSaved
+Admin_ProductSaved --> Admin_EditProduct : editProduct
+Admin_ProductSaved --> Admin_DeleteProduct : deleteProduct
+Admin_DeleteProduct --> Admin_ProductSaved
+
+%% Shipping Management
+Admin_Dashboard --> Admin_ShippingAddress : manageShippingAddress
+Admin_ShippingAddress --> Admin_ViewDeliveryInfo : viewDeliveryInformation
+
+%% Order Status Management
+Admin_Dashboard --> Admin_ManageOrderStatus : manageOrderStatus
+Admin_ManageOrderStatus --> Admin_Dashboard
+
+%% Logout (END)
+Admin_Dashboard --> Admin_Logout : logout
+Admin_Logout --> [*]
+
+</div>
+</div>
+
+</body>
+</html>

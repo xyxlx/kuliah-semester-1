@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sequence Diagram Per Tabel</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        .diagram {
+            background: #ffffff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Sequence Diagram Per Tabel</h1>
+
+<!-- ================= CUSTOMER ================= -->
+<h2>1. Customer</h2>
+<div class="diagram">
+<pre class="mermaid">
+sequenceDiagram
+    actor User
+    participant Customer
+    participant DB
+
+    User ->> Customer: addCustomer
+    Customer ->> DB: insert Customer
+    DB -->> Customer: success
+    Customer -->> User: customer created
+</pre>
+</div>
+
+<!-- ================= SHOPPING CART ================= -->
+<h2>2. ShoppingCart</h2>
+<div class="diagram">
+<pre class="mermaid">
+sequenceDiagram
+    actor CustomerUser
+    participant ShoppingCart
+    participant DB
+
+    CustomerUser ->> ShoppingCart: createCart
+    ShoppingCart ->> DB: insert ShoppingCart
+    DB -->> ShoppingCart: cartId
+    ShoppingCart -->> CustomerUser: cart created
+</pre>
+</div>
+
+<!-- ================= CART ITEM ================= -->
+<h2>3. CartItem</h2>
+<div class="diagram">
+<pre class="mermaid">
+sequenceDiagram
+    actor CustomerUser
+    participant CartItem
+    participant DB
+
+    CustomerUser ->> CartItem: addCartItem
+    CartItem ->> DB: insert CartItem
+    DB -->> CartItem: success
+    CartItem -->> CustomerUser: item added
+</pre>
+</div>
+
+<!-- ================= ORDER ITEM ================= -->
+<h2>4. OrderItem (Checkout)</h2>
+<div class="diagram">
+<pre class="mermaid">
+sequenceDiagram
+    actor CustomerUser
+    participant OrderItem
+    participant DB
+
+    CustomerUser ->> OrderItem: checkout
+    OrderItem ->> DB: read CartItem
+    DB -->> OrderItem: cart data
+    OrderItem ->> DB: insert OrderItem
+    DB -->> OrderItem: orderId
+    OrderItem -->> CustomerUser: order created
+</pre>
+</div>
+
+<!-- ================= PAYMENT ================= -->
+<h2>5. Payment</h2>
+<div class="diagram">
+<pre class="mermaid">
+sequenceDiagram
+    actor CustomerUser
+    participant Payment
+    participant DB
+
+    CustomerUser ->> Payment: makePayment
+    Payment ->> DB: insert Payment pending
+    DB -->> Payment: paymentId
+    Payment -->> CustomerUser: payment created
+
+    Payment ->> DB: update Payment success
+    DB -->> Payment: updated
+    Payment -->> CustomerUser: payment success
+</pre>
+</div>
+
+</body>
+</html>

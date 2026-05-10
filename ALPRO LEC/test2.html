@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>State Diagram Sistem E-Commerce</title>
+
+  <!-- Mermaid Library -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .diagram {
+      border: 1px solid #ccc;
+      padding: 16px;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+      overflow-x: auto;
+    }
+  </style>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true
+    });
+  </script>
+</head>
+
+<body>
+
+<h1>Gabungan State Diagram Sistem E-Commerce</h1>
+
+<div class="diagram">
+<div class="mermaid">
+stateDiagram-v2
+
+%% =========================
+%% USER / CUSTOMER
+%% =========================
+[*] --> Guest
+Guest --> ViewingHomepage : openHomepage
+ViewingHomepage --> ViewingProducts : viewProducts
+ViewingProducts --> ViewingDetail : viewDetail
+Guest --> Registered : register
+Registered --> LoggedIn : login
+Guest --> LoginFailed : loginInvalid
+LoginFailed --> Guest : retry
+LoggedIn --> LoggedOut : logout
+LoggedOut --> Guest
+
+%% =========================
+%% PRODUCT MANAGEMENT (ADMIN)
+%% =========================
+[*] --> Draft
+Draft --> Available : submitValid
+Draft --> Error : submitInvalid
+Error --> Draft : fixData
+Available --> Updated : editProduct
+Updated --> Available : publish
+Available --> OutOfStock : stockEmpty
+OutOfStock --> Available : restock
+Available --> Removed : deleteProduct
+Removed --> [*]
+
+%% =========================
+%% ORDER & CHECKOUT
+%% =========================
+[*] --> AddToCart
+AddToCart --> CartReady : updateCart
+CartReady --> Checkout
+Checkout --> PendingOrder : confirmOrder
+PendingOrder --> Paid : paymentSuccess
+PendingOrder --> Canceled : cancelOrder
+Paid --> ShippingProcess
+ShippingProcess --> Shipped
+Shipped --> Delivered
+Delivered --> Completed
+Completed --> [*]
+Canceled --> [*]
+
+%% =========================
+%% PAYMENT
+%% =========================
+[*] --> PaymentPending
+PaymentPending --> Processing : choosePayment
+Processing --> Success : valid
+Processing --> Failed : invalid
+Failed --> PaymentPending : retry
+
+%% =========================
+%% SHIPPING
+%% =========================
+[*] --> WaitingShippingInfo
+WaitingShippingInfo --> Shipped : shipOrder
+Shipped --> Delivered : success
+Shipped --> Returned : failed
+Delivered --> [*]
+Returned --> [*]
+
+</div>
+</div>
+
+</body>
+</html>
